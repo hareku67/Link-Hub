@@ -36,7 +36,7 @@ jobs:
             -H "Authorization: Bot ${BOT_TOKEN}" \
             -H "Content-Type: application/json" \
             -H "User-Agent: DiscordBot (https://github.com, 1.0)" \
-            -d '{"max_age": 1800, "max_uses": 0, "unique": true}') || HTTP="000"
+            -d '{"max_age": 7200, "max_uses": 0, "unique": true}') || HTTP="000"
 
           echo "Discord respondió HTTP $HTTP"
           CODE=$(jq -r '.code // empty' "$RESP" 2>/dev/null || true)
@@ -50,8 +50,8 @@ jobs:
           jq -n \
             --arg url "https://discord.gg/${CODE}" \
             --arg updated "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            --arg expires "$(date -u -d '+30 minutes' +%Y-%m-%dT%H:%M:%SZ)" \
-            '{url: $url, expires_in_minutes: 30, updated_at: $updated, expires_at: $expires}' \
+            --arg expires "$(date -u -d '+2 hours' +%Y-%m-%dT%H:%M:%SZ)" \
+            '{url: $url, expires_in_minutes: 120, updated_at: $updated, expires_at: $expires}' \
             > discord-invite.json
 
           cat discord-invite.json
